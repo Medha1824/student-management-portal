@@ -50,6 +50,7 @@ import meAssignments from "./routes/assignments/me";
 import listCheckpoints from "./routes/checkpoints/list";
 import createCheckpoint from "./routes/checkpoints/create";
 import updateCheckpoint from "./routes/checkpoints/update";
+import removeCheckpoint from "./routes/checkpoints/remove";
 const FRONTEND_DIST = path.join(__dirname, "..", "..", "frontend", "dist");
 const hasFrontendBuild = fs.existsSync(FRONTEND_DIST);
 const MIN_SESSION_SECRET_LENGTH = 16;
@@ -189,6 +190,7 @@ export function createApp(db: DataSource): Express {
   app.use("/api", listCheckpoints);
   app.use("/api", createCheckpoint);
   app.use("/api", updateCheckpoint);
+  app.use("/api", removeCheckpoint);
   app.use("/api", (_req, res) => createReply(res, 404, { error: "Not found" }));
 
   if (hasFrontendBuild) {
