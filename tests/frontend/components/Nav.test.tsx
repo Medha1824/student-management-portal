@@ -12,6 +12,13 @@ const links = [
   ['Exams', '/exams'],
   ['Semesters', '/semesters'],
   ['Assignments', '/assignments'],
+  ['My Assignments', '/me/assignments'],
+];
+
+const studentLinks = [
+  ['Attendance', '/attendance'],
+  ['My attendance', '/my-attendance'],
+  ['My Assignments', '/me/assignments'],
 ];
 
 afterEach(() => {
@@ -27,6 +34,16 @@ describe('Nav', () => {
     for (const [name, href] of links) {
       expect(screen.getByRole('link', { name })).toHaveAttribute('href', href);
     }
+    expect(screen.getAllByRole('link')).toHaveLength(links.length);
+  });
+
+  it('shows only the student links to a student', () => {
+    renderWithRouter(<Nav student />);
+
+    for (const [name, href] of studentLinks) {
+      expect(screen.getByRole('link', { name })).toHaveAttribute('href', href);
+    }
+    expect(screen.getAllByRole('link')).toHaveLength(studentLinks.length);
   });
 
   it.each([
@@ -71,7 +88,7 @@ describe('Nav', () => {
     let finishLogout!: () => void;
     mockedApi.logout.mockReturnValue(
       new Promise((resolve) => {
-        finishLogout = () => resolve(undefined as never);
+        finishLogout = () => resolve({ ok: true });
       }),
     );
     const location = stubLocation();
