@@ -1,11 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 
-// Custom time picker (replaces <input type="time">). value is 'HH:MM' or '' for none.
-// Shown as 12-hour with AM/PM; the value stays 24-hour. Reuses the .select-* styles. Minutes go in steps of 5.
 interface TimePickerProps {
   value: string;
   onChange: (value: string) => void;
-  label: string; // accessible name of the trigger button
+  label: string; 
   placeholder?: string;
 }
 
@@ -20,31 +18,78 @@ const to24 = (h12: string, period: string) => pad((Number(h12) % 12) + (period =
 export default function TimePicker({ value, onChange, label, placeholder = 'No expiry' }: TimePickerProps) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
   const [h24, minute] = value ? value.split(':') : ['', ''];
   const hour = h24 ? to12(Number(h24)) : '';
   const period = h24 ? (Number(h24) < 12 ? 'AM' : 'PM') : '';
 
   useEffect(() => {
     if (!open) return;
-    // Bring the selected hour and minute into view.
     ref.current?.querySelectorAll<HTMLElement>('[aria-pressed="true"]').forEach((el) => {
       const col = el.parentElement!;
       col.scrollTop = el.offsetTop - col.clientHeight / 2;
     });
   }, [open]);
 
-  // Close when focus or a click leaves the picker. Tab can move through the popup first.
   function onBlur(e: React.FocusEvent) {
     if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpen(false);
   }
 
   function onKeyDown(e: React.KeyboardEvent) {
-    if (e.key !== 'Escape' || !open) return;
-    e.preventDefault(); // keep an enclosing <dialog> open
-    setOpen(false);
+    if (!open) return;
+
+    if (e.key === 'Escape') {
+      e.preventDefault(); 
+      setOpen(false);
+      triggerRef.current?.focus();
+      return;
+    }
+
+    if (!['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+
+    const cols = Array.from(ref.current?.querySelectorAll<HTMLElement>('.timepicker-col') ?? []);
+    if (cols.length === 0) return;
+
+    const active = document.activeElement as HTMLElement | null;
+    const colIndex = cols.findIndex((col) => col.contains(active));
+
+    if (colIndex === -1) {
+      e.preventDefault();
+      const firstCol = cols[0];
+      const target =
+        firstCol.querySelector<HTMLButtonElement>('button[aria-pressed="true"]') ??
+        firstCol.querySelector<HTMLButtonElement>('button');
+      target?.focus();
+      return;
+    }
+
+    e.preventDefault();
+
+    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+      const buttons = Array.from(cols[colIndex].querySelectorAll<HTMLButtonElement>('button'));
+      if (buttons.length === 0) return;
+      const btnIndex = buttons.indexOf(active as HTMLButtonElement);
+      const delta = e.key === 'ArrowDown' ? 1 : -1;
+      const nextIndex = (btnIndex + delta + buttons.length) % buttons.length;
+      buttons[nextIndex].focus();
+      return;
+    }
+
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      const delta = e.key === 'ArrowRight' ? 1 : -1;
+      const nextColIndex = (colIndex + delta + cols.length) % cols.length;
+      const nextCol = cols[nextColIndex];
+      const nextButtons = Array.from(nextCol.querySelectorAll<HTMLButtonElement>('button'));
+      if (nextButtons.length === 0) return;
+
+      const selected = nextCol.querySelector<HTMLButtonElement>('button[aria-pressed="true"]');
+      const currentButtons = Array.from(cols[colIndex].querySelectorAll<HTMLButtonElement>('button'));
+      const currentIdx = currentButtons.indexOf(active as HTMLButtonElement);
+      const target = selected ?? nextButtons[Math.min(Math.max(currentIdx, 0), nextButtons.length - 1)];
+      target.focus();
+    }
   }
 
-  // Parts not chosen yet default to the current time.
   const nowHour = new Date().getHours();
   const pickHour = (h: string) => onChange(`${to24(h, period || (nowHour < 12 ? 'AM' : 'PM'))}:${minute || '00'}`);
   const pickMinute = (m: string) => onChange(`${h24 || pad(nowHour)}:${m}`);
@@ -52,7 +97,15 @@ export default function TimePicker({ value, onChange, label, placeholder = 'No e
 
   return (
     <div className="select timepicker" ref={ref} onBlur={onBlur} onKeyDown={onKeyDown}>
-      <button type="button" className="select-trigger" aria-label={label} aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+      <button
+        type="button"
+        ref={triggerRef}
+        className="select-trigger"
+        aria-label={label}
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        onClick={() => setOpen((o) => !o)}
+      >
         {value ? `${hour}:${minute} ${period}` : placeholder}
         <span className="select-caret" />
       </button>
