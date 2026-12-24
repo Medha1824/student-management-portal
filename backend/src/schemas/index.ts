@@ -13,6 +13,8 @@ import { SectionEntity } from './sections';
 import { SemesterEntity } from './semesters';
 import { SessionEntity } from './sessions';
 import { StudentEntity } from './students';
+import { TeamEntity } from './teams';
+import { TeamMemberEntity } from './team_members';
 import { UserEntity } from './users';
 
 export {
@@ -31,6 +33,8 @@ export {
   SemesterEntity,
   SessionEntity,
   StudentEntity,
+  TeamEntity,
+  TeamMemberEntity,
   UserEntity,
 };
 
@@ -51,4 +55,6 @@ export const entities = [
   CheckpointCommentEntity,
   AssignmentEntity,
   AssignmentSubmissionEntity,
+  TeamEntity,
+  TeamMemberEntity,
 ];
