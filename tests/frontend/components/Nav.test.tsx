@@ -12,6 +12,7 @@ const links = [
   ['Exams', '/exams'],
   ['Semesters', '/semesters'],
   ['Assignments', '/assignments'],
+  ['Course content', '/content'],
   ['My Assignments', '/me/assignments'],
 ];
 
