@@ -15,11 +15,13 @@ import {
   CheckpointMarkEntity,
   ExamEntity,
   ExamSubmissionEntity,
+  AssignmentSubmissionEntity,
+  SessionEntity,
   SemesterEntity,
   RubricItemEntity,
-  SessionEntity,
   StudentEntity,
   UserEntity,
+  EnrollmentEntity,
 } from '../../backend/src/schemas';
 
 export const ADMIN = { username: 'prof', password: 'secret123' };
@@ -50,11 +52,13 @@ export function useTestApp(): TestApp {
       CheckpointCommentEntity,
       RubricItemEntity,
       CheckpointEntity,
+      AssignmentSubmissionEntity,
       ExamSubmissionEntity,
       AttendanceEntity,
       ExamEntity,
       SessionEntity,
       UserEntity,
+      EnrollmentEntity,
       StudentEntity,
     ]) {
       await ctx.db.getRepository(entity).clear();

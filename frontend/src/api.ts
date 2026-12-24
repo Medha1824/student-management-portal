@@ -20,6 +20,7 @@ import type {
   ExamSubmissionRow,
   MarkAttendanceResult,
   MeResponse,
+  MyAttendanceResponse,
   OkResult,
   Question,
   Section,
@@ -33,6 +34,8 @@ import type {
   StartExamResult,
   SubmitExamResult,
   Term,
+  AssignmentSubmission,
+  StudentAssignment,
 } from 'portal-shared';
 
 const BASE = '/api';
@@ -78,8 +81,9 @@ export const api = {
   archiveSemester: (id: number) => request<OkResult>(`/semesters/${id}/archive`, { method: 'PATCH' }),
 
   attendanceStatus: () => request<AttendanceStatus>('/attendance/status'),
-  markAttendance: (roll_number: string) =>
-    request<MarkAttendanceResult>('/attendance/mark', { method: 'POST', body: { roll_number } }),
+  markAttendance: () =>
+    request<MarkAttendanceResult>('/attendance/mark', { method: 'POST' }),
+  myAttendance: () => request<MyAttendanceResponse>('/me/attendance'),
 
   getExamPublic: (token: string) => request<ExamPublic>(`/exams/${token}`),
   startExam: (token: string, roll_number: string) =>
@@ -121,4 +125,8 @@ export const api = {
   getExamAnalysis: (id: number) => request<ExamAnalysis>(`/exams/${id}/analysis`),
 
   getDashboard: (section?: Section) => request<DashboardData>(`/dashboard${sectionQuery(section)}`),
+  getStudentAssignments: () => request<StudentAssignment[]>('/me/assignments'),
+  getStudentAssignment: (id: number) => request<StudentAssignment>(`/me/assignments/${id}`),
+  submitAssignmentLink: (id: number, url: string) =>
+    request<AssignmentSubmission>(`/assignments/${id}/submission`, { method: 'POST', body: { url } }),
 };
