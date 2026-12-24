@@ -20,6 +20,8 @@ import {
   SemesterEntity,
   RubricItemEntity,
   StudentEntity,
+  TeamEntity,
+  TeamMemberEntity,
   UserEntity,
 } from '../../backend/src/schemas';
 
@@ -46,6 +48,8 @@ export function useTestApp(): TestApp {
 
   beforeEach(async () => {
     for (const entity of [
+      TeamMemberEntity,
+      TeamEntity,
       AssignmentEntity,
       CheckpointMarkEntity,
       CheckpointCommentEntity,
