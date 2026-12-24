@@ -16,6 +16,7 @@ import ExamSubmissionsPage from './pages/ExamSubmissionsPage';
 import AssignmentsPage from './pages/AssignmentsPage';
 import ExamAnalysisPage from './pages/ExamAnalysisPage';
 import Nav from './components/Nav';
+import ErrorBoundary from './components/ErrorBoundary';
 import StudentAssignmentsPage from './pages/StudentAssignmentsPage';
 import StudentAssignmentDetailPage from './pages/StudentAssignmentDetailPage';
 
@@ -43,6 +44,7 @@ export default function App() {
 
   return (
     <BrowserRouter>
+      <ErrorBoundary> 
       <Routes>
         <Route path="/attendance" element={<StudentRoute me={me}><AttendancePage /></StudentRoute>} />
         <Route path="/my-attendance" element={<StudentRoute me={me}><MyAttendancePage /></StudentRoute>} />
@@ -68,6 +70,7 @@ export default function App() {
         <Route path="/exams/:id/analysis" element={<ProtectedRoute role={role}><Nav /><ExamAnalysisPage /></ProtectedRoute>} />
         <Route path="*" element={<Navigate to="/dashboard" replace />} />
       </Routes>
+      </ErrorBoundary>
     </BrowserRouter>
   );
 }
