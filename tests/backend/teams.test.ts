@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, expect, it } from 'vitest';
 import type { DataSource } from 'typeorm';
 import { createDb } from '../../backend/src/db';
-import { AddTeams1798044133009 } from '../../backend/src/migrations/1798044133009-AddTeams';
+import { AddTeams1798173600000 } from '../../backend/src/migrations/1798173600000-AddTeams';
 import {
   SectionEntity,
   SemesterEntity,
@@ -90,7 +90,7 @@ it('cascades membership rows when a team or student is deleted', async () => {
 });
 
 it('reverts and reapplies AddTeams migration cleanly', async () => {
-  const migration = new AddTeams1798044133009();
+  const migration = new AddTeams1798173600000();
   const runner = db.createQueryRunner();
   try {
     await migration.down(runner);

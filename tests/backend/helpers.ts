@@ -16,6 +16,8 @@ import {
   ExamEntity,
   ExamSubmissionEntity,
   AssignmentSubmissionEntity,
+  LabEntity,
+  MaterialEntity,
   SessionEntity,
   SemesterEntity,
   RubricItemEntity,
@@ -23,6 +25,7 @@ import {
   TeamEntity,
   TeamMemberEntity,
   UserEntity,
+  EnrollmentEntity,
 } from '../../backend/src/schemas';
 
 export const ADMIN = { username: 'prof', password: 'secret123' };
@@ -59,8 +62,11 @@ export function useTestApp(): TestApp {
       ExamSubmissionEntity,
       AttendanceEntity,
       ExamEntity,
+      MaterialEntity,
+      LabEntity,
       SessionEntity,
       UserEntity,
+      EnrollmentEntity,
       StudentEntity,
     ]) {
       await ctx.db.getRepository(entity).clear();

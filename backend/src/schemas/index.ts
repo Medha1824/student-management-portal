@@ -16,6 +16,7 @@ import { StudentEntity } from './students';
 import { TeamEntity } from './teams';
 import { TeamMemberEntity } from './team_members';
 import { UserEntity } from './users';
+import { EnrollmentEntity } from './enrollments';
 
 export {
   AssignmentEntity,
@@ -36,6 +37,7 @@ export {
   TeamEntity,
   TeamMemberEntity,
   UserEntity,
+  EnrollmentEntity,
 };
 
 export const entities = [
@@ -57,4 +59,5 @@ export const entities = [
   AssignmentSubmissionEntity,
   TeamEntity,
   TeamMemberEntity,
+  EnrollmentEntity,
 ];
