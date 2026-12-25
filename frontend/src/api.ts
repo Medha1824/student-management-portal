@@ -10,6 +10,7 @@ import type {
   DashboardData,
   DashboardRow,
   DeleteAssignmentResult,
+  DeleteMaterialResult,
   DeleteStudentResult,
   Exam,
   ExamAnalysis,
@@ -18,8 +19,16 @@ import type {
   ExamListItem,
   ExamPublic,
   ExamSubmissionRow,
+  Lab,
+  LabUpdateInput,
+  LabWithMaterials,
   MarkAttendanceResult,
+  Material,
+  MaterialCreateInput,
+  MaterialReorderInput,
+  MaterialUpdateInput,
   MeResponse,
+  MyAttendanceResponse,
   OkResult,
   Question,
   Section,
@@ -33,6 +42,8 @@ import type {
   StartExamResult,
   SubmitExamResult,
   Term,
+  AssignmentSubmission,
+  StudentAssignment,
 } from 'portal-shared';
 
 const BASE = '/api';
@@ -78,8 +89,9 @@ export const api = {
   archiveSemester: (id: number) => request<OkResult>(`/semesters/${id}/archive`, { method: 'PATCH' }),
 
   attendanceStatus: () => request<AttendanceStatus>('/attendance/status'),
-  markAttendance: (roll_number: string) =>
-    request<MarkAttendanceResult>('/attendance/mark', { method: 'POST', body: { roll_number } }),
+  markAttendance: () =>
+    request<MarkAttendanceResult>('/attendance/mark', { method: 'POST' }),
+  myAttendance: () => request<MyAttendanceResponse>('/me/attendance'),
 
   getExamPublic: (token: string) => request<ExamPublic>(`/exams/${token}`),
   startExam: (token: string, roll_number: string) =>
@@ -121,4 +133,21 @@ export const api = {
   getExamAnalysis: (id: number) => request<ExamAnalysis>(`/exams/${id}/analysis`),
 
   getDashboard: (section?: Section) => request<DashboardData>(`/dashboard${sectionQuery(section)}`),
+  getLabs: (semester_id?: number) =>
+    request<LabWithMaterials[]>(`/labs${semester_id === undefined ? '' : `?semester_id=${semester_id}`}`),
+  updateLab: (id: number, body: LabUpdateInput) =>
+    request<Lab>(`/labs/${id}`, { method: 'PUT', body }),
+  getMaterials: () => request<Material[]>('/materials'),
+  createMaterial: (body: MaterialCreateInput) =>
+    request<Material>('/materials', { method: 'POST', body }),
+  updateMaterial: (id: number, body: MaterialUpdateInput) =>
+    request<Material>(`/materials/${id}`, { method: 'PUT', body }),
+  deleteMaterial: (id: number) =>
+    request<DeleteMaterialResult>(`/materials/${id}`, { method: 'DELETE' }),
+  reorderMaterials: (body: MaterialReorderInput) =>
+    request<Material[]>('/materials/order', { method: 'PUT', body }),
+  getStudentAssignments: () => request<StudentAssignment[]>('/me/assignments'),
+  getStudentAssignment: (id: number) => request<StudentAssignment>(`/me/assignments/${id}`),
+  submitAssignmentLink: (id: number, url: string) =>
+    request<AssignmentSubmission>(`/assignments/${id}/submission`, { method: 'POST', body: { url } }),
 };

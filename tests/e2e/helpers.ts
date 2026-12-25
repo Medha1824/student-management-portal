@@ -16,6 +16,15 @@ export async function publicPage(browser: Browser, baseURL: string | undefined):
   return context.newPage();
 }
 
+export async function studentPage(browser: Browser, baseURL: string | undefined, roll_number?: string): Promise<Page> {
+  const context = await browser.newContext({ baseURL, storageState: { cookies: [], origins: [] } });
+  const response = await context.request.post('/api/test/login-as-student', {
+    data: roll_number === undefined ? {} : { roll_number },
+  });
+  expect(response.ok(), await response.text()).toBe(true);
+  return context.newPage();
+}
+
 // Idempotent: 409 (roll number already exists) is fine.
 export async function seedStudent(request: APIRequestContext, roll_number: string, name: string, section: Section) {
   const res = await request.post('/api/students', { data: { roll_number, name, section } });
@@ -34,10 +43,6 @@ export async function startSession(request: APIRequestContext, section: Section,
   return data<{ id: number }>(await request.post('/api/sessions', { data: { section, max_marks } }));
 }
 
-export async function markAttendance(request: APIRequestContext, roll_number: string) {
-  await data(await request.post('/api/attendance/mark', { data: { roll_number } }));
-}
-
 export async function createExam(request: APIRequestContext, title: string, questions: NewQuestion[]) {
   const starts_at = new Date(Date.now() - 60_000).toISOString();
   const ends_at = new Date(Date.now() + 60 * 60_000).toISOString();
@@ -53,6 +58,6 @@ export async function submitExam(request: APIRequestContext, token: string, roll
 
 // Pick an option in the custom Select (not a native <select>).
 export async function selectOption(scope: Page | Locator, label: string, option: string) {
-  await scope.getByRole('button', { name: label, exact: true }).click();
+  await scope.getByRole('combobox', { name: label, exact: true }).click();
   await scope.getByRole('option', { name: option, exact: true }).click();
 }

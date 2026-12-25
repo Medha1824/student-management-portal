@@ -15,11 +15,17 @@ import {
   CheckpointMarkEntity,
   ExamEntity,
   ExamSubmissionEntity,
+  AssignmentSubmissionEntity,
+  LabEntity,
+  MaterialEntity,
+  SessionEntity,
   SemesterEntity,
   RubricItemEntity,
-  SessionEntity,
   StudentEntity,
+  TeamEntity,
+  TeamMemberEntity,
   UserEntity,
+  EnrollmentEntity,
 } from '../../backend/src/schemas';
 
 export const ADMIN = { username: 'prof', password: 'secret123' };
@@ -45,16 +51,22 @@ export function useTestApp(): TestApp {
 
   beforeEach(async () => {
     for (const entity of [
+      TeamMemberEntity,
+      TeamEntity,
       AssignmentEntity,
       CheckpointMarkEntity,
       CheckpointCommentEntity,
       RubricItemEntity,
       CheckpointEntity,
+      AssignmentSubmissionEntity,
       ExamSubmissionEntity,
       AttendanceEntity,
       ExamEntity,
+      MaterialEntity,
+      LabEntity,
       SessionEntity,
       UserEntity,
+      EnrollmentEntity,
       StudentEntity,
     ]) {
       await ctx.db.getRepository(entity).clear();

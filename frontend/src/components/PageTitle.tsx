@@ -15,6 +15,11 @@ const PAGE_TITLES: Record<string, string> = {
   '/exams/:id/submissions': 'Exam Submissions',
   '/exams/:id/analysis': 'Exam Analysis',
   '/assignments': 'Assignments',
+  '/content': 'Course Content',
+  '/my-attendance': 'My Attendance',
+  '/onboarding': 'Onboarding',
+  '/me/assignments': 'My Assignments',
+  '/me/assignments/:id': 'Assignment Details',
 };
 
 export default function PageTitle() {

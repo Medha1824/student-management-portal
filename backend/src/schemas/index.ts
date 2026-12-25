@@ -1,35 +1,43 @@
+import { AssignmentEntity } from './assignments';
+import { AssignmentSubmissionEntity } from './assignment_submissions';
 import { AttendanceEntity } from './attendance';
+import { CheckpointCommentEntity } from './checkpoint_comments';
+import { CheckpointEntity } from './checkpoints';
+import { CheckpointMarkEntity } from './checkpoint_marks';
 import { ExamEntity } from './exams';
 import { ExamSubmissionEntity } from './exam_submissions';
-import { SectionEntity } from './sections';
-import { SessionEntity } from './sessions';
-import { StudentEntity } from './students';
-import { SemesterEntity } from './semesters';
 import { LabEntity } from './labs';
 import { MaterialEntity } from './materials';
-import { UserEntity } from './users';
-import { CheckpointEntity } from './checkpoints';
 import { RubricItemEntity } from './rubric_items';
-import { CheckpointMarkEntity } from './checkpoint_marks';
-import { CheckpointCommentEntity } from './checkpoint_comments';
-import { AssignmentEntity } from './assignments';
+import { SectionEntity } from './sections';
+import { SemesterEntity } from './semesters';
+import { SessionEntity } from './sessions';
+import { StudentEntity } from './students';
+import { TeamEntity } from './teams';
+import { TeamMemberEntity } from './team_members';
+import { UserEntity } from './users';
+import { EnrollmentEntity } from './enrollments';
 
 export {
   AssignmentEntity,
+  AssignmentSubmissionEntity,
   AttendanceEntity,
+  CheckpointCommentEntity,
+  CheckpointEntity,
+  CheckpointMarkEntity,
   ExamEntity,
   ExamSubmissionEntity,
-  SectionEntity,
-  SessionEntity,
-  StudentEntity,
-  SemesterEntity,
   LabEntity,
   MaterialEntity,
-  UserEntity,
-  CheckpointEntity,
   RubricItemEntity,
-  CheckpointMarkEntity,
-  CheckpointCommentEntity,
+  SectionEntity,
+  SemesterEntity,
+  SessionEntity,
+  StudentEntity,
+  TeamEntity,
+  TeamMemberEntity,
+  UserEntity,
+  EnrollmentEntity,
 };
 
 export const entities = [
@@ -48,4 +56,8 @@ export const entities = [
   CheckpointMarkEntity,
   CheckpointCommentEntity,
   AssignmentEntity,
+  AssignmentSubmissionEntity,
+  TeamEntity,
+  TeamMemberEntity,
+  EnrollmentEntity,
 ];
