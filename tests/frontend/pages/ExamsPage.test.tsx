@@ -351,3 +351,36 @@ describe("ExamsPage", () => {
     expect(questionInput).toHaveValue("What is 1 + 1?");
   });
 });
+
+
+describe("ExamsPage use as copy", () => {
+  it("copies questions and story with empty title and times, then creates a new exam", async () => {
+    const questions = [
+      { type: "single" as const, question: "What is 2 + 2?", options: ["4", "5"], answer: 0, marks: 1 },
+    ];
+    mockedApi.getExams.mockResolvedValue([makeExamListItem({ id: 10 })]);
+    mockedApi.getExam.mockResolvedValue({
+      id: 10, title: "Original", questions, story: "Read this.",
+      starts_at: "2026-12-05T10:00:00.000Z", ends_at: "2026-12-05T11:00:00.000Z",
+    } as Awaited<ReturnType<typeof api.getExam>>);
+
+    const { user } = renderExamsPage();
+    await user.click(await screen.findByRole("button", { name: "Use as copy" }));
+
+    await waitFor(() =>
+      expect(screen.getByLabelText("Question 1 text")).toHaveValue("What is 2 + 2?"),
+    );
+    expect(screen.getByLabelText("Story in markdown")).toHaveValue("Read this.");
+    expect(screen.getByLabelText("Exam title")).toHaveValue("");
+    expect(screen.getByLabelText("Opens at")).toHaveValue("");
+    expect(screen.getByLabelText("Closes at")).toHaveValue("");
+
+    await user.type(screen.getByLabelText("Exam title"), "Copy");
+    await user.click(screen.getByRole("button", { name: "Create Exam" }));
+
+    await waitFor(() =>
+      expect(mockedApi.createExam).toHaveBeenCalledWith("Copy", questions, "", "", "Read this."),
+    );
+    expect(mockedApi.updateExam).not.toHaveBeenCalled();
+  });
+});
