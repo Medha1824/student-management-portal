@@ -21,6 +21,16 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import StudentAssignmentsPage from "./pages/StudentAssignmentsPage";
 import StudentAssignmentDetailPage from "./pages/StudentAssignmentDetailPage";
 
+function NavLayout({ student, children }: { student?: boolean; children: ReactNode }) {
+  return (
+    <>
+      <a className="skip-link" href="#main-content">Skip to content</a>
+      <Nav student={student} />
+      <main id="main-content" tabIndex={-1}>{children}</main>
+    </>
+  );
+}
+
 function ProtectedRoute({
   role,
   children,
@@ -30,7 +40,7 @@ function ProtectedRoute({
 }) {
   if (role === undefined) return <p>Loading...</p>;
   if (role !== "admin") return <Navigate to="/login" replace />;
-  return <>{children}</>;
+  return <NavLayout>{children}</NavLayout>;
 }
 
 function StudentRoute({
@@ -43,12 +53,7 @@ function StudentRoute({
   if (me === undefined) return <p>Loading...</p>;
   if (me?.role !== "student") return <Navigate to="/login" replace />;
   if (!me.student) return <Navigate to="/onboarding" replace />;
-  return (
-    <>
-      <Nav student />
-      {children}
-    </>
-  );
+  return <NavLayout student>{children}</NavLayout>;
 }
 
 export default function App() {
@@ -89,10 +94,7 @@ export default function App() {
               me === undefined ? (
                 <p>Loading...</p>
               ) : me?.role === "student" && !me.student ? (
-                <>
-                  <Nav student />
-                  <OnboardingPage />
-                </>
+                <NavLayout student><OnboardingPage /></NavLayout>
               ) : (
                 <Navigate
                   to={me?.role === "admin" ? "/dashboard" : "/login"}
@@ -104,32 +106,26 @@ export default function App() {
           <Route
             path="/me/assignments"
             element={
-              <>
-                <Nav />
-                <StudentAssignmentsPage />
-              </>
+              <NavLayout><StudentAssignmentsPage /></NavLayout>
             }
           />
           <Route
             path="/me/assignments/:id"
             element={
-              <>
-                <Nav />
-                <StudentAssignmentDetailPage />
-              </>
+              <NavLayout><StudentAssignmentDetailPage /></NavLayout>
             }
           />
-          <Route path="/exam/:token" element={<ExamPage />} />
+          <Route path="/exam/:token" element={<main><ExamPage /></main>} />
 
           <Route
             path="/login"
             element={
-              <LoginPage
+              <main><LoginPage
                 onLogin={async () => {
                   const currentUser = await api.me();
                   setMe(currentUser);
                 }}
-              />
+              /></main>
             }
           />
 
@@ -137,7 +133,6 @@ export default function App() {
             path="/dashboard"
             element={
               <ProtectedRoute role={role}>
-                <Nav />
                 <DashboardPage />
               </ProtectedRoute>
             }
@@ -146,7 +141,6 @@ export default function App() {
             path="/sessions"
             element={
               <ProtectedRoute role={role}>
-                <Nav />
                 <SessionsPage />
               </ProtectedRoute>
             }
@@ -155,7 +149,6 @@ export default function App() {
             path="/students"
             element={
               <ProtectedRoute role={role}>
-                <Nav />
                 <StudentsPage />
               </ProtectedRoute>
             }
@@ -164,7 +157,6 @@ export default function App() {
             path="/semesters"
             element={
               <ProtectedRoute role={role}>
-                <Nav />
                 <SemestersPage />
               </ProtectedRoute>
             }
@@ -173,7 +165,6 @@ export default function App() {
             path="/exams"
             element={
               <ProtectedRoute role={role}>
-                <Nav />
                 <ExamsPage />
               </ProtectedRoute>
             }
@@ -182,7 +173,6 @@ export default function App() {
             path="/exams/:id/submissions"
             element={
               <ProtectedRoute role={role}>
-                <Nav />
                 <ExamSubmissionsPage />
               </ProtectedRoute>
             }
@@ -191,7 +181,6 @@ export default function App() {
             path="/assignments"
             element={
               <ProtectedRoute role={role}>
-                <Nav />
                 <AssignmentsPage />
               </ProtectedRoute>
             }
@@ -200,7 +189,6 @@ export default function App() {
             path="/content"
             element={
               <ProtectedRoute role={role}>
-                <Nav />
                 <CourseContentPage />
               </ProtectedRoute>
             }
@@ -209,7 +197,6 @@ export default function App() {
             path="/exams/:id/analysis"
             element={
               <ProtectedRoute role={role}>
-                <Nav />
                 <ExamAnalysisPage />
               </ProtectedRoute>
             }
