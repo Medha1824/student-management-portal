@@ -38,6 +38,9 @@ function loadAnswers(key: string, questions: PublicQuestion[]): SubmittedAnswer[
   return new Array(questions.length).fill(null);
 }
 
+// Keeps plain text on one line beside the number or radio button.
+const inline = { p: 'span' } as const;
+
 export default function ExamPage() {
   const { token } = useParams<{ token: string }>();
   const [exam, setExam] = useState<ExamPublic | null>(null);
@@ -152,7 +155,9 @@ export default function ExamPage() {
       </div>
       {exam.questions.map((q, qi) => (
         <div key={qi} className="question">
-          <p>{qi + 1}. {q.question} ({q.marks} marks)</p>
+          <div className="question-title">
+            {qi + 1}. <Markdown components={inline}>{q.question}</Markdown> ({q.marks} marks)
+          </div>
           {q.type === 'multiple' && <p>Select all that apply</p>}
           {q.options.map((opt, oi) => (
             <label key={oi} className="option">
@@ -180,7 +185,9 @@ export default function ExamPage() {
                   }))}
                 />
               )}
-              {opt}
+              <div className="option-text">
+                <Markdown components={inline}>{opt}</Markdown>
+              </div>
             </label>
           ))}
         </div>
