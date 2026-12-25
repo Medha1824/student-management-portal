@@ -1,4 +1,5 @@
 import React from "react";
+import Markdown from "react-markdown";
 import type { Question } from "portal-shared";
 import Select from "./Select";
 
@@ -178,6 +179,12 @@ export default function ExamQuestionEditor({
             />
           </label>
 
+          {q.question && (
+            <div className="exam-preview" aria-label={`Question ${index + 1} preview`}>
+              <Markdown>{q.question}</Markdown>
+            </div>
+          )}
+
           {q.options.map((option, i) => (
             <div className="exam-option-editor" key={i}>
               <label>
@@ -195,6 +202,12 @@ export default function ExamQuestionEditor({
                   }
                 />
               </label>
+
+              {option && (
+                <div className="exam-preview" aria-label={`Option ${i + 1} preview`}>
+                  <Markdown>{option}</Markdown>
+                </div>
+              )}
 
               <label className="exam-correct-option">
                 {q.type === "single" ? (
