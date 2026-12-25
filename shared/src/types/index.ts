@@ -11,3 +11,4 @@ export * from './section';
 export * from './content';
 export * from './checkpoint';
 export * from './assignment';
+export * from './team';
