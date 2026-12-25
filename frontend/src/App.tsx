@@ -14,6 +14,7 @@ import ExamSubmissionsPage from './pages/ExamSubmissionsPage';
 import AssignmentsPage from './pages/AssignmentsPage';
 import ExamAnalysisPage from './pages/ExamAnalysisPage';
 import Nav from './components/Nav';
+import PageTitle from './components/PageTitle';
 
 function ProtectedRoute({ role, children }: { role: Role | null | undefined; children: ReactNode }) {
   if (role === undefined) return <p>Loading...</p>;
@@ -31,6 +32,7 @@ export default function App() {
 
   return (
     <BrowserRouter>
+      <PageTitle />
       <Routes>
         <Route path="/attendance" element={<AttendancePage />} />
         <Route path="/exam/:token" element={<ExamPage />} />
