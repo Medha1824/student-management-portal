@@ -17,6 +17,7 @@ import AssignmentsPage from "./pages/AssignmentsPage";
 import CourseContentPage from "./pages/CourseContentPage";
 import ExamAnalysisPage from "./pages/ExamAnalysisPage";
 import Nav from "./components/Nav";
+import PageTitle from "./components/PageTitle";
 import ErrorBoundary from "./components/ErrorBoundary";
 import StudentAssignmentsPage from "./pages/StudentAssignmentsPage";
 import StudentAssignmentDetailPage from "./pages/StudentAssignmentDetailPage";
@@ -70,6 +71,7 @@ export default function App() {
 
   return (
     <BrowserRouter>
+      <PageTitle />
       <ErrorBoundary>
         <Routes>
           <Route
