@@ -58,6 +58,7 @@ export default function ExamPage() {
   answersRef.current = answers;
   // Set once a submit is sent, so the timer and the button can't both submit (or retry every second).
   const submittingRef = useRef(false);
+  const confirmRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
     api.getExamPublic(token!).then(setExam).catch((err) => setError((err as Error).message));
@@ -77,7 +78,10 @@ export default function ExamPage() {
   const timeUp = deadline !== null && now >= deadline;
 
   useEffect(() => {
-    if (timeUp) submit();
+    if (!timeUp) return;
+
+    confirmRef.current?.close();
+    submit();
   }, [timeUp]);
 
   async function start(e: FormEvent) {
@@ -146,6 +150,8 @@ export default function ExamPage() {
     );
   }
 
+  const unanswered = answers.filter((a) => a === null || (Array.isArray(a) && a.length === 0)).length;
+
   const form = (
     <div className="exam-form">
       <h1>{exam.title}</h1>
@@ -192,7 +198,13 @@ export default function ExamPage() {
           ))}
         </div>
       ))}
-      <button onClick={submit} disabled={timeUp}>Submit Exam</button>
+      <button onClick={() => confirmRef.current?.showModal()} disabled={timeUp}>Submit Exam</button>
+      <dialog ref={confirmRef} className="modal" aria-labelledby="confirm-title">
+        <h2 id="confirm-title">Submit exam?</h2>
+        <p>Unanswered questions: {unanswered}</p>
+        <button onClick={() => confirmRef.current?.close()}>Cancel</button>
+        <button onClick={() => { confirmRef.current?.close(); submit(); }}>Yes, submit</button>
+      </dialog>
       {error && <p className="error">{error}</p>}
     </div>
   );
