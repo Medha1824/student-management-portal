@@ -76,6 +76,22 @@ export default function ExamsPage() {
     }
   }
 
+  async function useAsCopy(id: number) {
+    setNotice('');
+    setError('');
+    setBusy(true);
+    try {
+      const exam = await api.getExam(id);
+      reset();
+      setQuestions(exam.questions);
+      setStory(exam.story ?? '');
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function submitSave() {
     setError('');
     setNotice('');
@@ -174,6 +190,7 @@ export default function ExamsPage() {
               {e.starts_at && e.ends_at && <span className="meta">{fmtDateTime(e.starts_at)} to {fmtDateTime(e.ends_at)}</span>}
               <code>/exam/{e.share_token}</code>
               <button type="button" className="btn-ghost spacer" disabled={busy} onClick={() => edit(e.id)}>Edit</button>
+              <button type="button" className="btn-ghost" disabled={busy} onClick={() => useAsCopy(e.id)}>Use as copy</button>
               <Link className="btn-ghost export-link" to={`/exams/${e.id}/submissions`}>View submissions</Link>
               <a className="btn-ghost export-link" href={`/api/exams/${e.id}/export`} download>Export</a>
             </li>
