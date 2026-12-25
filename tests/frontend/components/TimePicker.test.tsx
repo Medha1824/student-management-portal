@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import TimePicker from './TimePicker';
+import TimePicker from '../../../frontend/src/components/TimePicker';
 
 function ControlledTimePicker({ initial = '01:00' }: { initial?: string }) {
   const [value, setValue] = useState(initial);
