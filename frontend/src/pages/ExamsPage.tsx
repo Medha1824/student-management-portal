@@ -31,6 +31,7 @@ export default function ExamsPage() {
   const [busy, setBusy] = useState(false);
   const [now, setNow] = useState(Date.now);
   const regradeRef = useRef<HTMLDialogElement>(null);
+  const regradeCancelRef = useRef<HTMLButtonElement>(null);
   const locked = editing !== null && (editing.starts_at === null || Date.parse(editing.starts_at) <= now);
   const submissionCount = editing ? (exams.find((x) => x.id === editing.id)?.submission_count ?? 0) : 0;
 
@@ -126,6 +127,7 @@ export default function ExamsPage() {
       const validMarks = questions.every((q) => Number.isFinite(q.marks) && q.marks > 0);
       if (validMarks && gradingChanged(editing.questions, questions)) {
         regradeRef.current?.showModal();
+        regradeCancelRef.current?.focus();
         return;
       }
     }
@@ -171,11 +173,11 @@ export default function ExamsPage() {
       {error && <p className="error" role="alert">{error}</p>}
       {notice && <p role="status">{notice}</p>}
 
-      <dialog ref={regradeRef} className="modal" onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}>
-        <h2>Confirm regrading</h2>
+      <dialog ref={regradeRef} aria-labelledby="regrade-title" className="modal" onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}>
+        <h2 id="regrade-title">Confirm regrading</h2>
         <p>Saving changes to answers or marks will regrade {submissionCount} {submissionCount === 1 ? 'submission' : 'submissions'}.</p>
         <div className="modal-actions">
-          <button type="button" className="btn-ghost" onClick={() => regradeRef.current?.close()}>Cancel</button>
+          <button ref={regradeCancelRef} type="button" className="btn-ghost" onClick={() => regradeRef.current?.close()}>Cancel</button>
           <button type="button" onClick={confirmRegrade}>Save and regrade</button>
         </div>
       </dialog>
