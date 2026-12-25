@@ -12,11 +12,10 @@ const roll = '1001';
 
 type WindowWithFlag = Window & { __storyXss?: unknown };
 
-// XSS প্রমাণের জন্য global flag। কোনো script চললে এটা true হয়ে যাবে।
+
 const xssFlag = () => (window as WindowWithFlag).__storyXss;
 
-// Story সহ exam দিয়ে question screen পর্যন্ত যায়।
-// stopAtStart: true দিলে Roll number লেখার আগেই থামে।
+
 async function renderExam(story: string | null, { stopAtStart = false } = {}) {
   mockedApi.getExamPublic.mockResolvedValue(makeExamPublic({ story }));
   mockedApi.startExam.mockResolvedValue({ remaining_seconds: null });
@@ -91,7 +90,7 @@ describe('ExamPage story panel', () => {
     await renderExam('[click](javascript:window.__storyXss=true)');
 
     const story = screen.getByRole('complementary', { name: 'Story' });
-    // Link আছে কিনা আগে নিশ্চিত হই, নাহলে খালি forEach ফাঁকা pass করবে।
+    
     expect(story.querySelector('a')).not.toBeNull();
     story.querySelectorAll('a').forEach((a) => {
       expect(a.getAttribute('href') ?? '').not.toMatch(/^javascript:/i);
